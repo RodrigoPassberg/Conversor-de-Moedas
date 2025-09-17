@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyPro - Conversor de Moedas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💱 CurrencyPro</h1>
+            <p>Conversor de moedas em tempo real</p>
+        </header>
+
+        <main class="main-content">
+            <div class="converter-section">
+                <div class="converter-card">
+                    <h2>Conversor de Moedas</h2>
+                    
+                    <div class="converter-form">
+                        <div class="input-group">
+                            <label for="amount">Valor</label>
+                            <input type="number" id="amount" placeholder="Digite o valor" value="1" min="0" step="0.01">
+                        </div>
+
+                        <div class="currency-selection">
+                            <div class="currency-group">
+                                <label for="fromCurrency">De</label>
+                                <div class="currency-select">
+                                    <select id="fromCurrency">
+                                        <option value="USD">🇺🇸 USD - Dólar Americano</option>
+                                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                                        <option value="BRL" selected>🇧🇷 BRL - Real Brasileiro</option>
+                                        <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+                                        <option value="JPY">🇯🇵 JPY - Iene Japonês</option>
+                                        <option value="CAD">🇨🇦 CAD - Dólar Canadense</option>
+                                        <option value="AUD">🇦🇺 AUD - Dólar Australiano</option>
+                                        <option value="CHF">🇨🇭 CHF - Franco Suíço</option>
+                                        <option value="CNY">🇨🇳 CNY - Yuan Chinês</option>
+                                        <option value="ARS">🇦🇷 ARS - Peso Argentino</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button class="swap-btn" onclick="swapCurrencies()" title="Trocar moedas">
+                                ⇄
+                            </button>
+
+                            <div class="currency-group">
+                                <label for="toCurrency">Para</label>
+                                <div class="currency-select">
+                                    <select id="toCurrency">
+                                        <option value="USD" selected>🇺🇸 USD - Dólar Americano</option>
+                                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                                        <option value="BRL">🇧🇷 BRL - Real Brasileiro</option>
+                                        <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+                                        <option value="JPY">🇯🇵 JPY - Iene Japonês</option>
+                                        <option value="CAD">🇨🇦 CAD - Dólar Canadense</option>
+                                        <option value="AUD">🇦🇺 AUD - Dólar Australiano</option>
+                                        <option value="CHF">🇨🇭 CHF - Franco Suíço</option>
+                                        <option value="CNY">🇨🇳 CNY - Yuan Chinês</option>
+                                        <option value="ARS">🇦🇷 ARS - Peso Argentino</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="convert-btn" onclick="convertCurrency()">
+                            <span class="btn-text">Converter</span>
+                            <div class="loading-spinner" style="display: none;"></div>
+                        </button>
+                    </div>
+
+                    <div class="result-section" id="resultSection" style="display: none;">
+                        <div class="result-card">
+                            <div class="result-amount" id="resultAmount"></div>
+                            <div class="exchange-rate" id="exchangeRate"></div>
+                            <div class="last-updated" id="lastUpdated"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-convert">
+                    <h3>Conversões Rápidas</h3>
+                    <div class="quick-buttons">
+                        <button onclick="quickConvert('USD', 'BRL')">USD → BRL</button>
+                        <button onclick="quickConvert('EUR', 'BRL')">EUR → BRL</button>
+                        <button onclick="quickConvert('BRL', 'USD')">BRL → USD</button>
+                        <button onclick="quickConvert('BRL', 'EUR')">BRL → EUR</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="rates-table">
+                    <h3>Taxas Populares</h3>
+                    <div class="rates-grid" id="ratesGrid">
+                        <div class="loading">Carregando taxas...</div>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Histórico de Conversões</h3>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-history">Nenhuma conversão realizada ainda</div>
+                    </div>
+                    <button class="clear-history-btn" onclick="clearHistory()">Limpar Histórico</button>
+                </div>
+
+                <div class="chart-section">
+                    <h3>Gráfico de Tendência</h3>
+                    <div class="chart-controls">
+                        <select id="chartCurrency">
+                            <option value="USD">USD/BRL</option>
+                            <option value="EUR">EUR/BRL</option>
+                            <option value="GBP">GBP/BRL</option>
+                            <option value="JPY">JPY/BRL</option>
+                        </select>
+                        <button onclick="updateChart()">Atualizar</button>
+                    </div>
+                    <canvas id="currencyChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <div class="calculator-section">
+            <h3>Calculadora de Viagem</h3>
+            <div class="travel-calculator">
+                <div class="calc-input">
+                    <label>Orçamento em Reais (R$)</label>
+                    <input type="number" id="travelBudget" placeholder="Ex: 5000" min="0">
+                </div>
+                <div class="calc-input">
+                    <label>Destino</label>
+                    <select id="travelDestination">
+                        <option value="USD">🇺🇸 Estados Unidos</option>
+                        <option value="EUR">🇪🇺 Europa</option>
+                        <option value="GBP">🇬🇧 Reino Unido</option>
+                        <option value="JPY">🇯🇵 Japão</option>
+                        <option value="ARS">🇦🇷 Argentina</option>
+                    </select>
+                </div>
+                <button onclick="calculateTravel()">Calcular Poder de Compra</button>
+                <div class="travel-result" id="travelResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
